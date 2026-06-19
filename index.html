@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英会話文法ロードマップ</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5d6979;
+      --line: #d8dee8;
+      --paper: #f7f9fc;
+      --panel: #ffffff;
+      --blue: #2364aa;
+      --green: #27805f;
+      --red: #b44646;
+      --yellow: #f2c94c;
+      --shadow: 0 12px 30px rgba(28, 36, 48, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(90deg, rgba(18, 30, 44, 0.86), rgba(18, 30, 44, 0.44)),
+        url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=80") center / cover;
+      color: white;
+      padding: 48px 22px 64px;
+    }
+
+    .hero-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffe08a;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 5.4rem);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 780px;
+      margin: 22px 0 28px;
+      font-size: clamp(1rem, 2.1vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 6px;
+      background: white;
+      color: #17202b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .band {
+      padding: 28px 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.55rem, 3vw, 2.4rem);
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .note,
+    .study-card,
+    .lesson {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .note {
+      padding: 18px;
+    }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .toc a {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      min-height: 72px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      text-decoration: none;
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e6f0fb;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .toc-title {
+      display: block;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .toc-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-top: 3px;
+    }
+
+    .lessons {
+      display: grid;
+      gap: 22px;
+    }
+
+    .lesson {
+      overflow: hidden;
+    }
+
+    .lesson-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #ffffff, #eef5fd);
+    }
+
+    .lesson-no {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .lesson-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .pattern {
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border-left: 5px solid var(--green);
+      background: #eef8f4;
+      font-weight: 800;
+    }
+
+    .example {
+      margin: 0 0 12px;
+      padding: 14px;
+      border: 1px solid #cbd8e6;
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .example strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #173f6f;
+    }
+
+    .breakdown {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    .breakdown li {
+      margin: 6px 0;
+    }
+
+    .tips {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fff7d8;
+      border: 1px solid #ead58b;
+    }
+
+    .comic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-self: start;
+    }
+
+    .frame {
+      min-height: 172px;
+      position: relative;
+      padding: 10px;
+      border: 2px solid #202833;
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .frame::before {
+      content: attr(data-panel);
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-weight: 900;
+      color: #7a8493;
+      font-size: 0.78rem;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 44px 10px 10px;
+      border-radius: 6px;
+      background: linear-gradient(#dceeff 0 62%, #d8f0d1 62%);
+    }
+
+    .scene.cafe {
+      background: linear-gradient(#fff1d6 0 56%, #e2ccb1 56%);
+    }
+
+    .scene.office {
+      background: linear-gradient(#e9eef6 0 58%, #d8dee8 58%);
+    }
+
+    .person {
+      position: absolute;
+      bottom: 13px;
+      width: 34px;
+      height: 48px;
+      border-radius: 18px 18px 8px 8px;
+      background: var(--blue);
+    }
+
+    .person::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      left: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f2c49b;
+      border: 2px solid #202833;
+    }
+
+    .person.a {
+      left: 28px;
+      background: #2364aa;
+    }
+
+    .person.b {
+      right: 28px;
+      background: #b44646;
+    }
+
+    .prop {
+      position: absolute;
+      right: 48px;
+      bottom: 15px;
+      width: 34px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--yellow);
+      border: 2px solid #202833;
+    }
+
+    .bubble {
+      position: relative;
+      z-index: 2;
+      max-width: 86%;
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 2px solid #202833;
+      border-radius: 8px;
+      background: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .bubble.right {
+      margin-left: auto;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .study-card {
+      padding: 16px;
+    }
+
+    .study-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 24px 16px 40px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 920px) {
+      .intro-grid,
+      .lesson-body {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        min-height: 78vh;
+        padding: 34px 16px 44px;
+      }
+
+      main {
+        width: min(100% - 20px, 1180px);
+      }
+
+      .toc,
+      .comic,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-head {
+        grid-template-columns: 1fr;
+      }
+
+      .frame {
+        min-height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">English Conversation Grammar Roadmap</p>
+      <h1>英会話で使う順に学ぶ文法ロードマップ</h1>
+      <p class="lead">会話で出番が多い文法から、意味・形・使いどころ・例文・4コマ場面まで一気通貫で学べるHTML教材です。</p>
+      <div class="hero-actions">
+        <a class="button" href="#toc">目次へ</a>
+        <a class="button secondary" href="#lessons">レッスンを始める</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band intro-grid" aria-labelledby="howto">
+      <div>
+        <h2 id="howto">使い方</h2>
+        <p>順番は「英会話で口から出す頻度」と「次の文法を理解する土台になるか」を基準にしています。各章では、まず型を見て、例文を分解し、最後に4コマで文脈ごと覚えます。</p>
+      </div>
+      <aside class="note">
+        <h3>1章の学習手順</h3>
+        <ol>
+          <li>型を音読する</li>
+          <li>例文を主語・動詞・補足に分ける</li>
+          <li>4コマのセリフだけを見て言い換える</li>
+          <li>自分の予定・経験・お願いに置き換える</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="band" id="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">目次</h2>
+      <div class="toc">
+        <a href="#l01"><span class="num">1</span><span><span class="toc-title">be動詞</span><span class="toc-sub">状態・身分・場所</span></span></a>
+        <a href="#l02"><span class="num">2</span><span><span class="toc-title">一般動詞</span><span class="toc-sub">日常の行動</span></span></a>
+        <a href="#l03"><span class="num">3</span><span><span class="toc-title">否定文</span><span class="toc-sub">not / don't / doesn't</span></span></a>
+        <a href="#l04"><span class="num">4</span><span><span class="toc-title">疑問文</span><span class="toc-sub">Yes/Noで確認</span></span></a>
+        <a href="#l05"><span class="num">5</span><span><span class="toc-title">疑問詞</span><span class="toc-sub">what / where / whenなど</span></span></a>
+        <a href="#l06"><span class="num">6</span><span><span class="toc-title">現在進行形</span><span class="toc-sub">今していること</span></span></a>
+        <a href="#l07"><span class="num">7</span><span><span class="toc-title">過去形</span><span class="toc-sub">昨日・前回・昔</span></span></a>
+        <a href="#l08"><span class="num">8</span><span><span class="toc-title">未来表現</span><span class="toc-sub">will / be going to</span></span></a>
+        <a href="#l09"><span class="num">9</span><span><span class="toc-title">助動詞</span><span class="toc-sub">can / should / must</span></span></a>
+        <a href="#l10"><span class="num">10</span><span><span class="toc-title">依頼・許可</span><span class="toc-sub">Can I / Could you</span></span></a>
+        <a href="#l11"><span class="num">11</span><span><span class="toc-title">There is / are</span><span class="toc-sub">存在を伝える</span></span></a>
+        <a href="#l12"><span class="num">12</span><span><span class="toc-title">数・冠詞・名詞</span><span class="toc-sub">a / the / some</span></span></a>
+        <a href="#l13"><span class="num">13</span><span><span class="toc-title">前置詞</span><span class="toc-sub">in / on / at / to / for</span></span></a>
+        <a href="#l14"><span class="num">14</span><span><span class="toc-title">比較</span><span class="toc-sub">bigger / the best</span></span></a>
+        <a href="#l15"><span class="num">15</span><span><span class="toc-title">現在完了</span><span class="toc-sub">経験・継続・完了</span></span></a>
+        <a href="#l16"><span class="num">16</span><span><span class="toc-title">不定詞・動名詞</span><span class="toc-sub">to do / doing</span></span></a>
+        <a href="#l17"><span class="num">17</span><span><span class="toc-title">接続詞</span><span class="toc-sub">because / if / when</span></span></a>
+        <a href="#l18"><span class="num">18</span><span><span class="toc-title">関係詞</span><span class="toc-sub">who / which / that</span></span></a>
+        <a href="#l19"><span class="num">19</span><span><span class="toc-title">受け身</span><span class="toc-sub">be + 過去分詞</span></span></a>
+        <a href="#l20"><span class="num">20</span><span><span class="toc-title">仮定・丁寧表現</span><span class="toc-sub">would / could / if</span></span></a>
+      </div>
+    </section>
+
+    <section class="band" id="lessons" aria-labelledby="lesson-title">
+      <h2 id="lesson-title">レッスン</h2>
+      <div class="lessons">
+        <article class="lesson" id="l01">
+          <div class="lesson-head"><div class="lesson-no">1</div><div><h3>be動詞: 状態・身分・場所を言う</h3><p>英会話で最初に必要なのは「私は学生です」「ここは駅です」「彼は忙しいです」のような状態説明です。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 主語 + am / are / is + 名詞・形容詞・場所</p>
+              <div class="example"><strong>I'm near the station.</strong><span>私は駅の近くにいます。</span></div>
+              <ul class="breakdown">
+                <li><b>I'm</b> は I am の短縮形。会話では短縮形が自然です。</li>
+                <li><b>near the station</b> は「駅の近くに」という場所の補足です。</li>
+                <li>be動詞は「動き」ではなく「イコール関係」や「存在場所」をつなぎます。</li>
+              </ul>
+              <div class="tips">言い換え: I'm tired. / She's a teacher. / They're at home.</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Where are you?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I'm near the station.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Great. I'm at the cafe.</p><div class="scene cafe"></div><div class="person a"></div><div class="prop"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">I'm there in two minutes.</p><div class="scene cafe"></div><div class="person a"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l02">
+          <div class="lesson-head"><div class="lesson-no">2</div><div><h3>一般動詞: 日常の行動を言う</h3><p>「行く・食べる・好き・必要」のような行動や気持ちは一般動詞で表します。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 主語 + 動詞 + 目的語・補足</p>
+              <div class="example"><strong>I take the train every morning.</strong><span>私は毎朝電車に乗ります。</span></div>
+              <ul class="breakdown">
+                <li><b>take</b> は「取る」だけでなく、交通手段に「乗る」でも使います。</li>
+                <li><b>every morning</b> は習慣を表す目印です。</li>
+                <li>he / she / it が主語なら takes のように三単現の s がつきます。</li>
+              </ul>
+              <div class="tips">会話では I work, I live, I like, I need, I use を先に使えるようにします。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">How do you get to work?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I take the train.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Every day?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes, every morning.</p><div class="scene"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l03">
+          <div class="lesson-head"><div class="lesson-no">3</div><div><h3>否定文: 違う・しない・できないを言う</h3><p>会話では断る、訂正する、好みを伝えるために否定文がすぐ必要になります。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: be動詞 + not / do not + 動詞 / does not + 動詞</p>
+              <div class="example"><strong>I don't drink coffee at night.</strong><span>私は夜にコーヒーを飲みません。</span></div>
+              <ul class="breakdown">
+                <li><b>don't</b> は do not の短縮形で、一般動詞を否定します。</li>
+                <li><b>drink</b> は原形のまま。don't の後ろは動詞の原形です。</li>
+                <li>「今夜だけ飲まない」なら I'm not drinking coffee tonight. と進行形にします。</li>
+              </ul>
+              <div class="tips">断る時は No. だけで終えず、理由を足すと自然です。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Coffee?</p><div class="scene cafe"></div><div class="person a"></div><div class="prop"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">Thanks, but I don't drink coffee at night.</p><div class="scene cafe"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Tea?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Tea is perfect.</p><div class="scene cafe"></div><div class="person a"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l04">
+          <div class="lesson-head"><div class="lesson-no">4</div><div><h3>疑問文: Yes/Noで確認する</h3><p>相手の予定・好み・状況を確認する時は、語順を変えるか do を前に出します。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: Are you...? / Do you...? / Does she...?</p>
+              <div class="example"><strong>Do you have a minute?</strong><span>少し時間ありますか。</span></div>
+              <ul class="breakdown">
+                <li><b>Do you</b> は一般動詞の疑問文を作る入り口です。</li>
+                <li><b>have a minute</b> は直訳より「少し時間がある」の決まり表現として覚えます。</li>
+                <li>丁寧にするなら Do you have a moment? や Could I ask you something? も使えます。</li>
+              </ul>
+              <div class="tips">答えは Yes, I do. / No, I don't. だけでなく Sure. / Not right now. も自然です。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Do you have a minute?</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">Sure. What's up?</p><div class="scene office"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Can you check this email?</p><div class="scene office"></div><div class="person a"></div><div class="prop"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes, send it to me.</p><div class="scene office"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l05">
+          <div class="lesson-head"><div class="lesson-no">5</div><div><h3>疑問詞: 必要な情報を取りに行く</h3><p>what, where, when, who, why, how は会話を続けるための道具です。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 疑問詞 + do / be / 助動詞 + 主語 + 動詞?</p>
+              <div class="example"><strong>What do you usually do after work?</strong><span>仕事の後は普段何をしますか。</span></div>
+              <ul class="breakdown">
+                <li><b>What</b> が知りたい情報を先頭に出します。</li>
+                <li><b>do you usually do</b> の最初の do は疑問文用、後ろの do は「する」という動詞です。</li>
+                <li><b>usually</b> は頻度を表し、一般動詞の前に置くことが多いです。</li>
+              </ul>
+              <div class="tips">会話を広げるなら What about you? を最後に足します。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">What do you usually do after work?</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I go to the gym.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Every day?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Almost. What about you?</p><div class="scene"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l06">
+          <div class="lesson-head"><div class="lesson-no">6</div><div><h3>現在進行形: 今していることを言う</h3><p>電話・チャット・待ち合わせで「今どうしているか」を伝える文法です。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 主語 + am / are / is + 動詞ing</p>
+              <div class="example"><strong>I'm waiting for you outside.</strong><span>外であなたを待っています。</span></div>
+              <ul class="breakdown">
+                <li><b>I'm waiting</b> は「今待っている最中」です。</li>
+                <li><b>for you</b> は「あなたを対象に」という意味です。</li>
+                <li><b>outside</b> は場所を一語で足せる便利な副詞です。</li>
+              </ul>
+              <div class="tips">一時的な予定にも使えます: I'm meeting Ken tonight.</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Where are you?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I'm waiting outside.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">I see you!</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Finally!</p><div class="scene"></div><div class="person a"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l07">
+          <div class="lesson-head"><div class="lesson-no">7</div><div><h3>過去形: 終わった出来事を話す</h3><p>週末・昨日・前回の話ができると雑談が一気に増えます。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 主語 + 過去形動詞 + 過去を示す語</p>
+              <div class="example"><strong>I watched a movie last night.</strong><span>昨夜映画を見ました。</span></div>
+              <ul class="breakdown">
+                <li><b>watched</b> は watch の過去形です。</li>
+                <li><b>last night</b> があるので、現在完了ではなく過去形が自然です。</li>
+                <li>go-went, eat-ate, see-saw など高頻度の不規則動詞を先に覚えます。</li>
+              </ul>
+              <div class="tips">質問は What did you do...? 否定は I didn't watch... です。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">What did you do last night?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I watched a movie.</p><div class="scene cafe"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Was it good?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes, but I cried a lot.</p><div class="scene cafe"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l08">
+          <div class="lesson-head"><div class="lesson-no">8</div><div><h3>未来表現: 予定・意思・予測を言う</h3><p>will はその場の意思や予測、be going to は前から考えている予定に向きます。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: will + 動詞原形 / be going to + 動詞原形</p>
+              <div class="example"><strong>I'm going to visit Kyoto next month.</strong><span>来月京都を訪れる予定です。</span></div>
+              <ul class="breakdown">
+                <li><b>I'm going to</b> はすでに決めている予定を表します。</li>
+                <li><b>visit</b> は to の後でも原形です。going to 全体で未来の印です。</li>
+                <li><b>next month</b> のような未来の時を最後に置くと伝わりやすいです。</li>
+              </ul>
+              <div class="tips">その場で決めた返事は I'll call you later. のように will が自然です。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Any plans next month?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I'm going to visit Kyoto.</p><div class="scene cafe"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Nice. I'll send you a ramen list.</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Please do!</p><div class="scene cafe"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l09">
+          <div class="lesson-head"><div class="lesson-no">9</div><div><h3>助動詞: 可能・助言・義務を足す</h3><p>can, should, must, may などは動詞の前に置いて意味を調整します。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 主語 + 助動詞 + 動詞原形</p>
+              <div class="example"><strong>You should bring a jacket.</strong><span>上着を持ってきたほうがいいです。</span></div>
+              <ul class="breakdown">
+                <li><b>should</b> は「したほうがいい」という軽い助言です。</li>
+                <li><b>bring</b> は助動詞の後なので原形です。</li>
+                <li>must は強い義務、have to は状況上必要、can は可能です。</li>
+              </ul>
+              <div class="tips">助言を柔らかくするなら Maybe you should... と始めます。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Is it cold there?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">Yes. You should bring a jacket.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">A thick one?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes, and gloves too.</p><div class="scene"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l10">
+          <div class="lesson-head"><div class="lesson-no">10</div><div><h3>依頼・許可: お願いする、許可を取る</h3><p>会話では命令よりも、相手に配慮した疑問文の形がよく使われます。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: Can I...? / Could you...? / Would you mind ...?</p>
+              <div class="example"><strong>Could you say that again?</strong><span>もう一度言っていただけますか。</span></div>
+              <ul class="breakdown">
+                <li><b>Could you</b> は Can you より丁寧な依頼です。</li>
+                <li><b>say that again</b> は聞き返しの最重要表現です。</li>
+                <li>聞き取れない時は Sorry? だけでなく、この文で具体的に頼みます。</li>
+              </ul>
+              <div class="tips">許可は Can I sit here? / May I ask a question? が基本です。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">The meeting is at three fifteen.</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">Sorry, could you say that again?</p><div class="scene office"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Three fifteen.</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Thanks. I got it.</p><div class="scene office"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l11">
+          <div class="lesson-head"><div class="lesson-no">11</div><div><h3>There is / are: 何があるかを伝える</h3><p>場所案内、店の説明、問題の報告でよく使う存在表現です。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: There is / are + もの + 場所</p>
+              <div class="example"><strong>There is a restroom on the second floor.</strong><span>2階にトイレがあります。</span></div>
+              <ul class="breakdown">
+                <li><b>There is</b> は「あります」と新情報を出す表現です。</li>
+                <li><b>a restroom</b> は聞き手にとって初めて出る単数名詞なので a を使います。</li>
+                <li><b>on the second floor</b> は階を表す時の on です。</li>
+              </ul>
+              <div class="tips">複数なら There are two restrooms. と are にします。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Excuse me. Restroom?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">There is one on the second floor.</p><div class="scene cafe"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">By the stairs?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes, on your left.</p><div class="scene cafe"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l12">
+          <div class="lesson-head"><div class="lesson-no">12</div><div><h3>数・冠詞・名詞: a, the, someを選ぶ</h3><p>英語は「数えられるか」「特定されているか」を名詞の前で示します。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: a + 単数 / the + 特定 / some + 複数・不可算</p>
+              <div class="example"><strong>I need a pen and some paper.</strong><span>ペン1本と紙が少し必要です。</span></div>
+              <ul class="breakdown">
+                <li><b>a pen</b> は数えられる単数なので a が必要です。</li>
+                <li><b>some paper</b> は紙という素材量なので some を使えます。</li>
+                <li><b>the pen</b> なら、すでに話題に出た特定のペンです。</li>
+              </ul>
+              <div class="tips">迷ったら「初登場は a、共有済みは the、量は some」と考えます。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">I need a pen.</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">And some paper?</p><div class="scene office"></div><div class="person b"></div><div class="prop"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Yes, please.</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Use the pen on my desk.</p><div class="scene office"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l13">
+          <div class="lesson-head"><div class="lesson-no">13</div><div><h3>前置詞: 場所・時間・方向・目的をつなぐ</h3><p>in, on, at, to, for は短いのに意味の芯を作る重要語です。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 名詞 + 前置詞句 / 動詞 + 前置詞 + 名詞</p>
+              <div class="example"><strong>Let's meet at the entrance at six.</strong><span>6時に入口で会いましょう。</span></div>
+              <ul class="breakdown">
+                <li><b>at the entrance</b> は点として見る場所です。</li>
+                <li><b>at six</b> は時刻という点です。</li>
+                <li>in は広がり、on は接触・面、to は方向、for は目的や相手です。</li>
+              </ul>
+              <div class="tips">前置詞は日本語訳よりイメージで覚えると会話で速く出ます。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Where should we meet?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">At the entrance at six.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">The main entrance?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes, by the sign.</p><div class="scene"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l14">
+          <div class="lesson-head"><div class="lesson-no">14</div><div><h3>比較: 違い・好み・一番を言う</h3><p>買い物、旅行、仕事の判断で「より」「一番」は頻出です。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 比較級 + than / the + 最上級</p>
+              <div class="example"><strong>This route is faster than that one.</strong><span>このルートはあちらより速いです。</span></div>
+              <ul class="breakdown">
+                <li><b>faster</b> は fast の比較級です。</li>
+                <li><b>than that one</b> で比べる相手を示します。</li>
+                <li>長い形容詞は more useful, more expensive のように more を使います。</li>
+              </ul>
+              <div class="tips">最上級は This is the fastest route. のように the をつけます。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Which route should we take?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">This route is faster.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">But is it expensive?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">A little, but it's the easiest.</p><div class="scene"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l15">
+          <div class="lesson-head"><div class="lesson-no">15</div><div><h3>現在完了: 今につながる経験・継続・完了</h3><p>過去の出来事を「今の状態」とつなげて話す時に使います。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 主語 + have / has + 過去分詞</p>
+              <div class="example"><strong>I've been to Singapore twice.</strong><span>シンガポールに2回行ったことがあります。</span></div>
+              <ul class="breakdown">
+                <li><b>I've</b> は I have の短縮形です。</li>
+                <li><b>been to</b> は「行ったことがある」という経験です。</li>
+                <li><b>twice</b> が回数を表し、経験の話だと分かります。</li>
+              </ul>
+              <div class="tips">yesterday など完全に過去の時点がある時は I went... を使います。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Have you been to Singapore?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">Yes, I've been there twice.</p><div class="scene cafe"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">For work?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Once for work, once for fun.</p><div class="scene cafe"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l16">
+          <div class="lesson-head"><div class="lesson-no">16</div><div><h3>不定詞・動名詞: 目的や行為を名詞化する</h3><p>「したい」「するのが好き」「するために」を言えるようになります。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: want to do / enjoy doing / go to do</p>
+              <div class="example"><strong>I want to improve my speaking.</strong><span>スピーキングを上達させたいです。</span></div>
+              <ul class="breakdown">
+                <li><b>want to</b> の後は動詞の原形です。</li>
+                <li><b>improve</b> は「良くする・上達させる」です。</li>
+                <li><b>speaking</b> は話す能力を名詞のように扱っています。</li>
+              </ul>
+              <div class="tips">like は I like to read. / I like reading. の両方が使えます。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Why are you studying?</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I want to improve my speaking.</p><div class="scene office"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Try speaking every day.</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">I'll start with five minutes.</p><div class="scene office"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l17">
+          <div class="lesson-head"><div class="lesson-no">17</div><div><h3>接続詞: 理由・条件・時間をつなぐ</h3><p>because, if, when, but, so が使えると一文で事情まで伝えられます。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 文 + because / if / when + 文</p>
+              <div class="example"><strong>I'll call you when I arrive.</strong><span>着いたら電話します。</span></div>
+              <ul class="breakdown">
+                <li><b>I'll call you</b> は未来の行動です。</li>
+                <li><b>when I arrive</b> は「着いた時」という時間条件です。</li>
+                <li>時や条件を表す when / if の中では、未来のことでも現在形を使います。</li>
+              </ul>
+              <div class="tips">Because I'm busy. だけで終えるより、I can't join because I'm busy. が明確です。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Can you call me?</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I'll call you when I arrive.</p><div class="scene"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">If you're late, text me.</p><div class="scene"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Sure. I will.</p><div class="scene"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l18">
+          <div class="lesson-head"><div class="lesson-no">18</div><div><h3>関係詞: 名詞を後ろから説明する</h3><p>知らない人・物・場所を説明する時、関係詞で情報を足します。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 名詞 + who / which / that + 文</p>
+              <div class="example"><strong>She's the person who helped me yesterday.</strong><span>彼女が昨日私を助けてくれた人です。</span></div>
+              <ul class="breakdown">
+                <li><b>the person</b> を後ろの <b>who helped me yesterday</b> が説明しています。</li>
+                <li>人なら who、物なら which、会話では that も幅広く使われます。</li>
+                <li>日本語は前から説明しがちですが、英語は名詞を言ってから説明を足せます。</li>
+              </ul>
+              <div class="tips">短く言うなら She's the person I told you about. のように who を省く形もあります。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Who is she?</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">She's the person who helped me yesterday.</p><div class="scene office"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Oh, the designer?</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes, she's amazing.</p><div class="scene office"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l19">
+          <div class="lesson-head"><div class="lesson-no">19</div><div><h3>受け身: 誰がしたかより結果を言う</h3><p>店・仕事・ニュースでは「作られた」「送られた」「壊れた状態」がよく出ます。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: 主語 + be動詞 + 過去分詞</p>
+              <div class="example"><strong>The meeting was canceled.</strong><span>会議はキャンセルされました。</span></div>
+              <ul class="breakdown">
+                <li><b>The meeting</b> を主語にして、結果を先に伝えています。</li>
+                <li><b>was canceled</b> は過去の受け身です。</li>
+                <li>誰がキャンセルしたかが重要なら by the manager を足せます。</li>
+              </ul>
+              <div class="tips">会話では It was made in Japan. / The file was sent. も高頻度です。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Where is everyone?</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">The meeting was canceled.</p><div class="scene office"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Really? I didn't know.</p><div class="scene office"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Check your email.</p><div class="scene office"></div><div class="person b"></div><div class="prop"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson" id="l20">
+          <div class="lesson-head"><div class="lesson-no">20</div><div><h3>仮定・丁寧表現: 現実から距離を取って柔らかく言う</h3><p>would, could, if を使うと提案・希望・仮定を自然に表せます。</p></div></div>
+          <div class="lesson-body">
+            <div>
+              <p class="pattern">型: I would... / If I were..., I would... / Could you...?</p>
+              <div class="example"><strong>I would choose the earlier flight.</strong><span>私なら早いほうの便を選びます。</span></div>
+              <ul class="breakdown">
+                <li><b>would</b> は断定を避け、「私なら」という距離を作ります。</li>
+                <li><b>choose</b> は would の後なので原形です。</li>
+                <li>仮定を明示するなら If I were you, I would... と言えます。</li>
+              </ul>
+              <div class="tips">丁寧な希望は I'd like coffee. のように would like を使います。</div>
+            </div>
+            <div class="comic">
+              <div class="frame" data-panel="1"><p class="bubble">Which flight is better?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="2"><p class="bubble right">I would choose the earlier flight.</p><div class="scene cafe"></div><div class="person b"></div></div>
+              <div class="frame" data-panel="3"><p class="bubble">Even if it's more expensive?</p><div class="scene cafe"></div><div class="person a"></div></div>
+              <div class="frame" data-panel="4"><p class="bubble right">Yes. Less stress.</p><div class="scene cafe"></div><div class="person b"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="practice-title">
+      <h2 id="practice-title">反復練習メニュー</h2>
+      <div class="checklist">
+        <div class="study-card"><h3>1分置き換え</h3><p>各例文の主語・場所・時間を自分の生活に置き換えて3文作ります。</p></div>
+        <div class="study-card"><h3>4コマ音読</h3><p>吹き出しだけを見て、感情をつけながら3回音読します。</p></div>
+        <div class="study-card"><h3>疑問文返し</h3><p>例文を疑問文に変えて、Yes/Noと追加情報で答えます。</p></div>
+        <div class="study-card"><h3>週末レビュー</h3><p>20章から苦手な5章を選び、自分の会話で使う表現に書き換えます。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>英会話の文法は、暗記した順ではなく、会話で使った順に定着します。</p>
+  </footer>
+</body>
+</html>
